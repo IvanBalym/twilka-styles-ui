@@ -25,7 +25,7 @@ export const WcButton = forwardRef<HTMLButtonElement, WcButtonProps>(function Wc
 ) {
   const s: CSSProperties = { ...style };
   if (iconSize) (s as Record<string, string>)["--size"] = `${iconSize}px`;
-  return (
+  const button = (
     <button
       ref={ref}
       type={type}
@@ -43,11 +43,20 @@ export const WcButton = forwardRef<HTMLButtonElement, WcButtonProps>(function Wc
       aria-pressed={pressed}
       {...rest}
     >
-      {children}
-      {cooldown != null && cooldown > 0 && (
-        <span className="wc-btn__cooldown" style={{ "--cd": `${Math.min(1, cooldown) * 100}%` } as CSSProperties} />
-      )}
-      {badge != null && badge !== false && <span className="wc-btn__badge">{badge}</span>}
+      <span className="wc-btn__face">
+        {children}
+        {cooldown != null && cooldown > 0 && (
+          <span className="wc-btn__cooldown" style={{ "--cd": `${Math.min(1, cooldown) * 100}%` } as CSSProperties} />
+        )}
+      </span>
     </button>
+  );
+  // бейдж выносим из кнопки: оправа обрезается clip-path
+  if (badge == null || badge === false) return button;
+  return (
+    <span className={cx("wc-btn-wrap", block && "wc-btn--block")}>
+      {button}
+      <span className="wc-btn__badge">{badge}</span>
+    </span>
   );
 });

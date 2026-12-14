@@ -83,7 +83,7 @@ const CHAT: ChatMessage[] = [
 ];
 
 export function App() {
-  const [modal, setModal] = useState<null | "altar" | "boss">(null);
+  const [modal, setModal] = useState<null | "altar" | "boss" | "inventory">(null);
   const [drawer, setDrawer] = useState(false);
   const [items, setItems] = useState(INITIAL_ITEMS);
   const [sel, setSel] = useState<string | null>(null);
@@ -129,8 +129,8 @@ export function App() {
             <WcIcon name="altar" size={24} />
           </WcButton>
         </div>
-        <WcButton block onClick={() => setModal("altar")}>
-          Открыть окно на цепях
+        <WcButton block onClick={() => setModal("inventory")}>
+          Инвентарь и форма
         </WcButton>
       </Section>
 
@@ -313,6 +313,43 @@ export function App() {
             { id: "s", name: "Скелет", level: 2, form: "сущность", hp: 1, maxHp: 1, portrait: "💀" },
           ]}
         />
+      </ChainedModal>
+
+      <ChainedModal
+        open={modal === "inventory"}
+        onClose={() => setModal(null)}
+        title="Инвентарь и форма"
+        width={860}
+        footer={
+          <>
+            <WcButton size="lg" disabled={!sel}>
+              Надеть
+            </WcButton>
+            <WcButton size="lg" onClick={() => setModal(null)}>
+              Закрыть
+            </WcButton>
+          </>
+        }
+      >
+        <div className="pv-inv">
+          <EquipmentPaperdoll
+            dropTargets={dropTargets}
+            slots={{
+              HELMET: { id: "h", name: "Шлем", icon: <WcIcon name="shield" size={30} /> },
+              WEAPON: { id: "w", name: "Дубина", icon: <WcIcon name="sword" size={30} />, tooltip: swordCard },
+              ARMOR: { id: "ar", name: "Рубаха", icon: <WcIcon name="chest" size={30} /> },
+              BOOTS: { id: "b", name: "Сапоги", icon: <WcIcon name="backpack" size={30} /> },
+            }}
+          />
+          <TetrisInventoryGrid
+            items={items}
+            cell={48}
+            selectedId={sel}
+            onSelect={setSel}
+            onMove={(id, x, y) => setItems((all) => all.map((i) => (i.id === id ? { ...i, x, y } : i)))}
+            weight={{ current: 14.5, max: 30 }}
+          />
+        </div>
       </ChainedModal>
 
       <ChainedModal open={modal === "boss"} onClose={() => setModal(null)} title="Победа!" width={380} footer={<WcButton onClick={() => setModal(null)}>Забрать награду</WcButton>}>

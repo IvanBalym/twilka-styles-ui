@@ -5,7 +5,7 @@ export interface WcProgressBarProps {
   value: number;
   max: number;
   /** hp — зелёная, mana — синяя, exp — фиолетовая, cast — золотая, danger — красная (перегруз, босс) */
-  kind?: "hp" | "mana" | "exp" | "cast" | "danger";
+  kind?: "hp" | "mana" | "exp" | "cast" | "danger" | "weight";
   /** Текст поверх; true — «value / max» */
   label?: ReactNode | true;
   height?: number;

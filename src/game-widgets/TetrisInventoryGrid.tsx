@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from "r
 import { createPortal } from "react-dom";
 import { WcProgressBar } from "../primitives/WcProgressBar";
 import { ItemTooltip } from "../containers/ItemTooltip";
+import { WcIcon } from "../icons/WcIcon";
 import { cx, rarityClass, type Rarity } from "../utils";
 
 export interface GridItem {
@@ -183,14 +184,11 @@ export function TetrisInventoryGrid({
 
       {weight && (
         <div className="wc-weight">
-          <span className="wc-muted">Вес</span>
-          <WcProgressBar
-            value={weight.current}
-            max={weight.max}
-            kind={weight.current > weight.max * (weight.overloadAt ?? 0.8) ? "danger" : "cast"}
-            height={14}
-            label={`${weight.current.toFixed(1)} / ${weight.max.toFixed(1)}`}
-          />
+          <WcIcon name="scales" size={26} className="wc-weight__icon" />
+          <span className="wc-weight__label">
+            Вес: <b>{weight.current.toFixed(1)} / {weight.max.toFixed(1)}</b> кг
+          </span>
+          <WcProgressBar value={weight.current} max={weight.max} kind={weight.current > weight.max * (weight.overloadAt ?? 0.8) ? "danger" : "weight"} />
         </div>
       )}
 
