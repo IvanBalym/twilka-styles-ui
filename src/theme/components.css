@@ -221,6 +221,7 @@
   justify-content: center;
   gap: 8px;
   padding: 0 calc(var(--cut) + 12px);
+  white-space: nowrap;
   clip-path: var(--shape);
   background:
     radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%),
