@@ -1,0 +1,22 @@
+/* Только для витрины: фон «игровой сцены» и сетка секций */
+html, body { margin: 0; min-height: 100%; background: #0b0d10; }
+.pv {
+  min-height: 100vh;
+  padding: calc(var(--wc-safe-top) + 18px) 14px 60px;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(80, 120, 60, 0.25), transparent 60%),
+    radial-gradient(80% 50% at 80% 100%, rgba(120, 40, 30, 0.18), transparent 60%),
+    #0e1013;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.pv-header { text-align: center; margin-bottom: 18px; }
+.pv-logo { font-size: 34px; }
+.pv-section { margin: 28px 0; }
+.pv-h2 { font-size: 15px; margin: 0 0 14px; }
+.pv-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px; }
+.pv-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.pv-inv { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; justify-content: center; }
+.pv-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; color: #c8ccd4; }
+.pv-icon { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #8a8579; }
+.pv-icon .wc-icon { color: #c8ccd4; }
